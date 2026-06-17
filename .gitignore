@@ -5,7 +5,10 @@
 /tmp
 /out-tsc
 /bazel-out
-
+node_modules/
+.angular/
+TaskManagerApi/bin/
+TaskManagerApi/obj/
 # Node
 /node_modules
 npm-debug.log
