@@ -1,0 +1,53 @@
+<p>Количество задач: {{ tasks.length }}</p>
+<div class="main-container">
+    <button (click)="showCount()">Show Count</button>
+
+    <div class="nav-bar">
+        <h2 class="menu-title">Menu</h2>
+        <button class="btn nav-bar-menu-element">Kalender</button>
+    </div>
+    <div class="container">
+
+        <div class="toolbar">
+
+            <h1 class="page-title">
+                Aufgabenverwaltung
+            </h1>
+
+            <button class="btn btn-primary" (click)="goToForm()">
+                Neue Aufgabe
+            </button>
+
+        </div>
+
+        <div class="card">
+            <div class="table-wrapper">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Titel</th>
+                            <th>Priorität</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let task of tasks">
+                            <td>{{ task.title }}</td>
+                            <td>{{ task.priority }}</td>
+                            <td>{{ task.deadline | date:'d MMMM yyyy' }}</td>
+                            <td>{{ task.status }}</td>
+                            <td class="task-actions">
+                                <button class="btn-action yellow-btn">Bearbeiten</button>
+                                <button class="btn-action green-btn">Status ändern</button>
+                                <button class="btn-action red-btn">Löschen</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
