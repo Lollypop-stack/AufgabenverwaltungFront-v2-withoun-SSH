@@ -1,0 +1,171 @@
+1. Создали ASP.NET Core Web API
+dotnet new webapi -n TaskManagerApi
+
+Получили backend-сервер на C#.
+
+2. Подключили Entity Framework Core
+
+Установили пакеты:
+
+dotnet add package Microsoft.EntityFrameworkCore
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+dotnet add package Microsoft.EntityFrameworkCore.Design
+Зачем
+
+Entity Framework позволяет работать с БД через C#, а не писать SQL вручную.
+
+Вместо:
+
+SELECT * FROM Tasks
+
+можно писать:
+
+_context.Tasks.ToList();
+3. Создали модель
+public class TaskItem
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = "";
+    public string Description { get; set; } = "";
+    public string Priority { get; set; } = "";
+    public DateTime Deadline { get; set; }
+    public string Status { get; set; } = "";
+}
+Зачем
+
+Модель описывает структуру будущей таблицы.
+
+4. Создали DbContext
+public class AppDbContext : DbContext
+{
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options)
+    {
+    }
+
+    public DbSet<TaskItem> Tasks { get; set; }
+}
+Зачем
+
+DbContext — посредник между приложением и базой данных.
+
+Через него выполняются запросы:
+
+_context.Tasks.Add(task);
+_context.Tasks.ToList();
+5. Настроили Program.cs
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite("Data Source=tasks.db"));
+Зачем
+
+Сообщаем приложению:
+
+Использовать SQLite и хранить данные в файле tasks.db
+
+6. Создали контроллер
+[ApiController]
+[Route("api/tasks")]
+public class TasksController : ControllerBase
+{
+}
+Зачем
+
+Контроллер принимает HTTP-запросы.
+
+Например:
+
+GET /api/tasks
+POST /api/tasks
+7. Создали миграцию
+dotnet ef migrations add InitialCreate
+Что произошло
+
+Entity Framework посмотрел на:
+
+TaskItem
+
+и создал описание таблицы.
+
+8. Создали базу
+dotnet ef database update
+Что произошло
+
+Создался файл:
+
+tasks.db
+
+и таблица:
+
+Tasks
+├── Id
+├── Title
+├── Description
+├── Priority
+├── Deadline
+└── Status
+Как всё работает
+Создание задачи
+Angular Form
+    ↓
+POST /api/tasks
+    ↓
+TasksController
+    ↓
+AppDbContext
+    ↓
+SQLite
+Получение задач
+Angular Dashboard
+    ↓
+GET /api/tasks
+    ↓
+TasksController
+    ↓
+AppDbContext
+    ↓
+SQLite
+    ↓
+JSON
+    ↓
+Angular Table
+Что делать дальше
+Backend
+
+Добавить методы:
+
+GET    /api/tasks
+GET    /api/tasks/1
+POST   /api/tasks
+PUT    /api/tasks/1
+DELETE /api/tasks/1
+Angular
+
+Создать сервис:
+
+ng generate service services/task
+
+Добавить:
+
+getTasks()
+createTask()
+updateTask()
+deleteTask()
+Связать форму
+
+Сейчас у тебя форма только отображается.
+
+Нужно сделать:
+
+Нажал "Aufgabe speichern"
+        ↓
+Angular отправил POST
+        ↓
+ASP.NET сохранил задачу
+        ↓
+SQLite записал данные
+        ↓
+Возврат на Dashboard
+        ↓
+Новая задача появилась в таблице
+
+После этого у тебя будет уже полноценное CRUD-приложение уровня учебного проекта для портфолио.
