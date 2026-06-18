@@ -1,0 +1,95 @@
+<div class="main-container">
+
+  <div class="nav-bar">
+    <h2 class="menu-title">Menu</h2>
+    <button class="btn nav-bar-menu-element active">Aufgaben</button>
+    <button class="btn nav-bar-menu-element" (click)="goToCalendar()">Kalender</button>
+    <button class="btn nav-bar-menu-element logout-btn" (click)="logout()">Abmelden</button>
+  </div>
+
+  <div class="container">
+
+    <div class="toolbar">
+      <h1 class="page-title">Aufgabenverwaltung</h1>
+      <button class="btn btn-primary" (click)="goToForm()">+ Neue Aufgabe</button>
+    </div>
+
+    <!-- Фильтры и поиск -->
+    <div class="filters-bar">
+      <input type="text" class="search-input" placeholder="Suche nach Titel oder Beschreibung..."
+        [(ngModel)]="searchQuery" (ngModelChange)="applyFilters()">
+
+      <select class="filter-select" [(ngModel)]="filterCategory" (ngModelChange)="applyFilters()">
+        <option value="">Alle Kategorien</option>
+        <option *ngFor="let cat of categories" [value]="cat.value">{{ cat.value }}</option>
+      </select>
+
+      <!-- БАГ #3 ИСПРАВЛЕН: 'Überfällig' теперь есть в statuses-массиве и отображается в списке -->
+      <select class="filter-select" [(ngModel)]="filterStatus" (ngModelChange)="applyFilters()">
+        <option value="">Alle Status</option>
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+
+      <select class="filter-select" [(ngModel)]="sortBy" (ngModelChange)="applyFilters()">
+        <option value="deadline">Sortierung: Deadline</option>
+        <option value="priority">Sortierung: Priorität</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Titel</th>
+              <th>Kategorie</th>
+              <th>Priorität</th>
+              <th>Deadline</th>
+              <th>Status</th>
+              <th>Aktionen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="filteredTasks.length === 0">
+              <td colspan="6" style="text-align:center; color:#666; padding:24px;">
+                Keine Aufgaben vorhanden.
+              </td>
+            </tr>
+            <tr *ngFor="let task of filteredTasks" [class.overdue-row]="isOverdue(task)">
+              <td>
+                <span class="task-title-text">{{ task.title }}</span>
+                <span class="task-desc-text" *ngIf="task.description">{{ task.description }}</span>
+              </td>
+              <td>
+                <span class="category-badge" [style.background]="getCategoryColor(task.category)">
+                  {{ task.category || 'Arbeit' }}
+                </span>
+              </td>
+              <td>
+                <span class="priority-badge priority-{{ task.priority | lowercase }}">
+                  {{ task.priority }}
+                </span>
+              </td>
+              <td [class.overdue-date]="isOverdue(task)">
+                {{ task.deadline | date:'dd.MM.yyyy HH:mm' }}
+                <span class="overdue-label" *ngIf="isOverdue(task)">Überfällig!</span>
+              </td>
+              <td>
+                <span class="status-badge status-{{ task.status | lowercase | replace:' ':'-' }}">
+                  {{ task.status }}
+                </span>
+              </td>
+              <td class="task-actions">
+                <button class="btn-action yellow-btn" (click)="editTask(task)">Bearbeiten</button>
+                <button class="btn-action green-btn" [disabled]="loadingStatus.has(task.id!)"
+                  (click)="changeStatus(task)">{{ loadingStatus.has(task.id!) ? '...' : 'Status ↻' }}</button>
+                <button class="btn-action red-btn" (click)="deleteTask(task)">Löschen</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

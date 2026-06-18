@@ -1,0 +1,5 @@
+.task-create-window { display: flex; flex-direction: column; gap: 20px; max-width: 500px; }
+.task-create-window-element { display: flex; flex-direction: column; gap: 6px; }
+.task-create-window-element label { font-size: 13px; font-weight: 600; color: #374151; }
+.btn-save-task { width: 220px; padding: 12px; font-size: 14px; font-weight: 600; }
+.return-button-container { margin-bottom: 16px; }

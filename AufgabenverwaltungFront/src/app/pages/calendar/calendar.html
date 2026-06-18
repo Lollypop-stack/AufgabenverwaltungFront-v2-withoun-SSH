@@ -1,0 +1,74 @@
+<div class="main-container">
+
+    <div class="nav-bar">
+        <h2 class="menu-title">Menu</h2>
+        <button class="btn nav-bar-menu-element" (click)="goToDashboard()">Aufgaben</button>
+        <button class="btn nav-bar-menu-element active">Kalender</button>
+        <button class="btn nav-bar-menu-element logout-btn" (click)="logout()">Abmelden</button>
+    </div>
+
+    <div class="container">
+
+        <div class="toolbar">
+            <h1 class="page-title">Kalender</h1>
+        </div>
+
+        <div class="card">
+
+            <!-- Навигация по месяцам -->
+            <div class="calendar-nav">
+                <button class="nav-btn" (click)="prevMonth()">&#8592;</button>
+                <span class="month-label">{{ monthLabel }}</span>
+                <button class="nav-btn" (click)="nextMonth()">&#8594;</button>
+            </div>
+
+            <!-- Сетка календаря -->
+            <div class="calendar-grid">
+
+                <!-- Заголовки дней недели -->
+                <div class="weekday-header" *ngFor="let day of weekdays">{{ day }}</div>
+
+                <!-- Дни -->
+                <ng-container *ngFor="let week of weeks">
+                    <div *ngFor="let day of week" class="calendar-day" [class.other-month]="!day.isCurrentMonth"
+                        [class.today]="day.isToday">
+                        <span class="day-number">{{ day.date.getDate() }}</span>
+
+                        <div class="task-chips">
+                            <div *ngFor="let task of day.tasks" class="task-chip"
+                                [style.background]="getPriorityColor(task.priority)"
+                                [style.color]="getPriorityTextColor(task.priority)"
+                                (mouseenter)="showTooltip($event, task)" (mouseleave)="hideTooltip()">
+                                {{ task.title }}
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tooltip -->
+    <div class="task-tooltip" *ngIf="tooltip" [style.left.px]="tooltip.x + 12" [style.top.px]="tooltip.y + 12">
+        <div class="tooltip-title">{{ tooltip.task.title }}</div>
+        <div class="tooltip-row" *ngIf="tooltip.task.description">
+            <span class="tooltip-label">Beschreibung:</span> {{ tooltip.task.description }}
+        </div>
+        <div class="tooltip-row">
+            <span class="tooltip-label">Priorität:</span> {{ tooltip.task.priority }}
+        </div>
+        <div class="tooltip-row">
+            <span class="tooltip-label">Kategorie:</span> {{ tooltip.task.category }}
+        </div>
+        <div class="tooltip-row">
+            <span class="tooltip-label">Deadline:</span>
+            {{ tooltip.task.deadline | date:'dd.MM.yyyy HH:mm' }}
+        </div>
+        <div class="tooltip-row">
+            <span class="tooltip-label">Status:</span> {{ tooltip.task.status }}
+        </div>
+    </div>
+
+</div>

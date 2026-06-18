@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="return-button-container">
+    <button type="button" class="btn-return" (click)="returnToMainPage()">← Zurück</button>
+  </div>
+  <div class="toolbar">
+    <h1 class="page-title">{{ isEditMode ? 'Aufgabe Bearbeiten' : 'Neue Aufgabe Anlegen' }}</h1>
+  </div>
+  <div class="card">
+    <div class="task-create-window">
+
+      <div class="task-create-window-element">
+        <label>Task Titel: *</label>
+        <input type="text" class="form-input" [(ngModel)]="title" placeholder="Titel eingeben...">
+      </div>
+
+      <div class="task-create-window-element">
+        <label>Beschreibung:</label>
+        <input type="text" class="form-input" [(ngModel)]="description" placeholder="Beschreibung...">
+      </div>
+
+      <div class="task-create-window-element">
+        <label>Kategorie:</label>
+        <select class="form-input" [(ngModel)]="category">
+          <option value="Arbeit">Arbeit</option>
+          <option value="Privat">Privat</option>
+          <option value="Dringend">Dringend</option>
+        </select>
+      </div>
+
+      <div class="task-create-window-element">
+        <label>Priorität:</label>
+        <select class="form-input" [(ngModel)]="priority">
+          <option value="Niedrig">Niedrig</option>
+          <option value="Mittel">Mittel</option>
+          <option value="Hoch">Hoch</option>
+        </select>
+      </div>
+
+      <div class="task-create-window-element">
+        <label>Deadline: *</label>
+        <input type="datetime-local" class="form-input" [(ngModel)]="deadline">
+      </div>
+
+      <div class="task-create-window-element">
+        <label>Termin: *</label>
+        <input type="date" class="form-input" [(ngModel)]="termin">
+      </div>
+
+      <button class="btn btn-primary btn-save-task" (click)="saveTask()">
+        {{ isEditMode ? 'Änderungen speichern' : 'Aufgabe speichern' }}
+      </button>
+
+    </div>
+  </div>
+</div>
